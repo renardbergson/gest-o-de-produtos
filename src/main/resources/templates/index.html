@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+    <h1 th:text="${message}"></h1>
+    <p>Welcome to Spring Boot</p>
+
+<!--    TRABALHANDO APENAS COM STRING SIMPLES -->
+<!--    <form action="/product" method="post">-->
+<!--        <input th:type="text" name="product" placeholder="Digite o nome do produto">-->
+<!--        <button type="submit">Enviar</button>-->
+<!--    </form>-->
+
+<!--    TRABALHANDO COM OBJETO -->
+    <form th:action="@{/product}" method="post" th:object="${product}">
+        <input th:field="*{name}" placeholder="Digite o nome do produto" autofocus>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <ul th:each="product : ${products}">
+        <li th:text="${product.getName()}"></li>
+    </ul>
+</body>
+</html>
