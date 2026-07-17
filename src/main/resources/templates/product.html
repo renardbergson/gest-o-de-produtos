@@ -33,20 +33,22 @@
                         <i class="fas fa-plus me-2"></i>Cadastrar Produto
                     </div>
                     <div class="card-body">
-                        <form id="formCriarProduto" action="/produto/salvar" method="post">
-                            <input type="hidden" id="produtoId" name="id">
+                        <form id="formCriarProduto" th:action="@{/product/save}" th:object="${product}" method="post">
+                            <input type="hidden" id="produtoId" th:field="*{id}">
+
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="produtoNome" class="form-label">Nome do Produto *</label>
-                                        <input type="text" class="form-control" id="produtoNome" name="nome" required>
+                                        <input type="text" class="form-control" id="produtoNome" th:field="*{name}" required>
                                         <div class="form-text">Digite o nome completo do produto</div>
                                     </div>
                                 </div>
+                                
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="produtoCategoria" class="form-label">Categoria *</label>
-                                        <select class="form-select" id="produtoCategoria" name="categoria" required>
+                                        <select class="form-select" id="produtoCategoria" th:field="*{category}" required>
                                             <option value="">Selecione uma categoria</option>
                                             <option value="SMARTPHONE">Smartphone</option>
                                             <option value="LAPTOP">Laptop</option>
@@ -67,27 +69,31 @@
                                     </div>
                                 </div>
                             </div>
+
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="produtoPreco" class="form-label">Preço (R$) *</label>
                                         <div class="input-group">
                                             <span class="input-group-text">R$</span>
-                                            <input type="number" class="form-control" id="produtoPreco" name="preco" step="0.01" min="0" required>
+                                            <input type="number" class="form-control" id="produtoPreco" th:field="*{price}" step="0.01" min="0" required>
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="produtoEstoque" class="form-label">Quantidade em Estoque *</label>
-                                        <input type="number" class="form-control" id="produtoEstoque" name="estoque" min="0" required>
+                                        <input type="number" class="form-control" id="produtoEstoque" th:field="*{stock}" min="0" required>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="d-flex justify-content-end gap-2">
                                 <button type="button" class="btn btn-info" onclick="document.getElementById('formCriarProduto').reset();">
                                     <i class="fas fa-times me-2"></i>Cancelar
                                 </button>
+
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fas fa-save me-2"></i>Salvar
                                 </button>
@@ -117,15 +123,21 @@
                                 </thead>
                                 <tbody>
                                     <!-- Exemplo de produtos -->
-                                    <tr>
-                                        <td><span class="badge bg-secondary">P001</span></td>
-                                        <td><strong>iPhone 15 Pro</strong></td>
+                                    <tr th:each="product : ${products}">
                                         <td>
-                                            <span class="badge bg-info">SMARTPHONE</span>
+                                            <span class="badge bg-secondary" th:text="${product.id}">ID</span>
                                         </td>
-                                        <td><strong>R$ 7.999,00</strong></td>
                                         <td>
-                                            <span class="badge border border-primary text-primary bg-transparent">25 unidades</span>
+                                            <strong th:text="${product.name}">Nome</strong>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info" th:text="${product.category}">Categoria</span>
+                                        </td>
+                                        <td>
+                                            <strong th:text="${product.price}">Preço</strong>
+                                        </td>
+                                        <td>
+                                            <span class="badge border border-primary text-primary bg-transparent" th:text="${product.stock}">Qtd. em estoque</span>
                                         </td>
                                         <td class="text-center">
                                             <div class="btn-group btn-group-sm" role="group">
@@ -133,54 +145,9 @@
                                                     data-id="P001" data-nome="iPhone 15 Pro" data-categoria="SMARTPHONE" data-preco="7999.00" data-estoque="25">
                                                     <i class="fas fa-edit"></i>
                                                 </button>
+
                                                 <button type="button" class="btn btn-outline-info btn-excluir-produto" title="Excluir"
                                                     data-id="P001" data-nome="iPhone 15 Pro">
-                                                    <i class="fas fa-trash"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="badge bg-secondary">P002</span></td>
-                                        <td><strong>MacBook Pro 14"</strong></td>
-                                        <td>
-                                            <span class="badge bg-info">LAPTOP</span>
-                                        </td>
-                                        <td><strong>R$ 12.999,00</strong></td>
-                                        <td>
-                                            <span class="badge border border-primary text-primary bg-transparent">8 unidades</span>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="btn-group btn-group-sm" role="group">
-                                                <button type="button" class="btn btn-outline-primary btn-editar-produto" title="Editar"
-                                                    data-id="P002" data-nome="MacBook Pro 14" data-categoria="LAPTOP" data-preco="12999.00" data-estoque="8">
-                                                    <i class="fas fa-edit"></i>
-                                                </button>
-                                                <button type="button" class="btn btn-outline-info btn-excluir-produto" title="Excluir"
-                                                    data-id="P002" data-nome="MacBook Pro 14">
-                                                    <i class="fas fa-trash"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="badge bg-secondary">P003</span></td>
-                                        <td><strong>Mouse Logitech MX Master 3</strong></td>
-                                        <td>
-                                            <span class="badge bg-info">MOUSE</span>
-                                        </td>
-                                        <td><strong>R$ 599,00</strong></td>
-                                        <td>
-                                            <span class="badge border border-primary text-primary bg-transparent">2 unidades</span>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="btn-group btn-group-sm" role="group">
-                                                <button type="button" class="btn btn-outline-primary btn-editar-produto" title="Editar"
-                                                    data-id="P003" data-nome="Mouse Logitech MX Master 3" data-categoria="MOUSE" data-preco="599.00" data-estoque="2">
-                                                    <i class="fas fa-edit"></i>
-                                                </button>
-                                                <button type="button" class="btn btn-outline-info btn-excluir-produto" title="Excluir"
-                                                    data-id="P003" data-nome="Mouse Logitech MX Master 3">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </div>
