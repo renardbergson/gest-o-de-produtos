@@ -7,10 +7,6 @@ public class Product {
     private int stock;
     private String category;
 
-    public Product(Integer id) {
-        this.id = id;
-    }
-
     public Integer getId() {
         return id;
     }

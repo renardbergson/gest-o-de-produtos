@@ -90,9 +90,9 @@
                             </div>
 
                             <div class="d-flex justify-content-end gap-2">
-                                <button type="button" class="btn btn-info" onclick="document.getElementById('formCriarProduto').reset();">
+                                <a th:href="@{/}" type="button" class="btn btn-info">
                                     <i class="fas fa-times me-2"></i>Cancelar
-                                </button>
+                                </a>
 
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fas fa-save me-2"></i>Salvar
@@ -141,13 +141,12 @@
                                         </td>
                                         <td class="text-center">
                                             <div class="btn-group btn-group-sm" role="group">
-                                                <button type="button" class="btn btn-outline-primary btn-editar-produto" title="Editar"
-                                                    data-id="P001" data-nome="iPhone 15 Pro" data-categoria="SMARTPHONE" data-preco="7999.00" data-estoque="25">
+                                                <a th:href="@{/product/edit/{id}(id=${product.id})}" type="button" class="btn btn-outline-primary btn-editar-produto" title="Editar">
                                                     <i class="fas fa-edit"></i>
-                                                </button>
+                                                </a>
 
                                                 <button type="button" class="btn btn-outline-info btn-excluir-produto" title="Excluir"
-                                                    data-id="P001" data-nome="iPhone 15 Pro">
+                                                    th:data-id="${product.id}" th:data-nome="${product.name}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </div>
@@ -174,7 +173,7 @@
                     Tem certeza que deseja excluir o produto <strong id="excluirProdutoNome"></strong> (ID: <span id="excluirProdutoId"></span>)?
                 </div>
                 <div class="modal-footer">
-                    <form id="formExcluirProduto" method="post">
+                    <form action="/product/delete" id="formExcluirProduto" method="post">
                         <input type="hidden" id="inputExcluirProdutoId" name="id">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn btn-danger">Excluir</button>
@@ -185,5 +184,25 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function handleDeleteModal() {
+            const deleteModal = new bootstrap.Modal(document.getElementById('excluirProdutoModal'));
+            const productName = document.getElementById('excluirProdutoNome');
+            const productId = document.getElementById('excluirProdutoId');
+            const inputDeleteProductId = document.getElementById('inputExcluirProdutoId');
+
+            document.querySelectorAll('.btn-excluir-produto').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    productName.textContent = btn.getAttribute('data-nome');
+                    productId.textContent = id;
+                    inputDeleteProductId.value = id;
+                    deleteModal.show();
+                })
+            })
+        }
+
+        document.addEventListener('DOMContentLoaded', handleDeleteModal);
+    </script>
 </body>
 </html>
