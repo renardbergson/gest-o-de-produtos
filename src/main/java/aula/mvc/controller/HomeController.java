@@ -16,7 +16,7 @@ public class HomeController {
     public String home(Model model) {
         model.addAttribute("products", products);
         model.addAttribute("product", new Product());
-        return "/product";
+        return "product";
     }
 
     @PostMapping("/product/save")
@@ -45,7 +45,7 @@ public class HomeController {
                 .orElse(null);
         model.addAttribute("product", product);
         model.addAttribute("products", products);
-        return "/product";
+        return "product";
     }
 
     @PostMapping("/product/delete")
